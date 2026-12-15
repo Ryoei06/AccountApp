@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>シャトル会計</title>
+<title>ふらっと会計</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
@@ -119,6 +119,30 @@ header{
 }
 .balchip .lab{font-size:.66rem;letter-spacing:.08em;color:var(--muted)}
 .balchip .val{font-family:var(--round);font-weight:700;font-size:1.15rem;line-height:1.1}
+button.balchip{font-family:inherit;color:var(--ink);cursor:pointer;text-align:right}
+button.balchip:hover{border-color:var(--border-strong);background:var(--surface-2)}
+button.balchip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.balchip .lab .chev{opacity:.7;margin-left:2px}
+/* ---- 残高の履歴 ---- */
+dialog.hist{max-width:620px}
+.hist .dlg-body{padding:6px 0 4px;gap:0;max-height:72vh}
+.hist .dlg-body>*{flex-shrink:0}
+.hist-month{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:baseline;padding:8px 20px;background:var(--surface-2);font-size:.8rem;font-weight:700;color:var(--muted);border-top:1px solid var(--border)}
+.hist-month .tnum{font-family:var(--round);color:var(--ink)}
+.hist-month>span:last-child{white-space:nowrap;margin-left:12px}
+.hist .row{padding:11px 20px;cursor:pointer}
+.hist-mtot{display:flex;gap:10px;margin:0 20px 10px}
+.hist-mtot>div{flex:1;padding:8px 12px;border-radius:10px;background:var(--surface-2);display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;color:var(--muted)}
+.hist-mtot b{font-family:var(--round);font-size:1rem}
+.hist-mtot .pos{color:var(--income)}.hist-mtot .neg{color:var(--expense)}
+.hist .row:hover{background:var(--surface-2)}
+.hist .row.nolink{cursor:default}
+.hist .row.nolink:hover{background:none}
+.hist .row.plan{opacity:.75}
+.hist .rt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+.hist .rt .bal{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hist .rt .bal b{color:var(--ink);font-family:var(--round)}
+.hist .row .s .pill{margin-left:4px;font-size:.66rem;padding:1px 7px}
 .iconbtn{
   width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
   color:var(--muted);display:grid;place-items:center;font-size:16px;box-shadow:var(--shadow)
@@ -162,8 +186,8 @@ nav::-webkit-scrollbar{display:none}
   border:1px solid var(--accent);background:var(--accent);color:#fff;
   padding:9px 16px;border-radius:10px;font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:7px;
 }
-:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#04211d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#04211d}}
+:root[data-theme="dark"] .btn:not(.ghost):not(.danger){color:#04211d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost):not(.danger){color:#04211d}}
 .btn:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
 .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--border-strong)}
 .btn.ghost:hover{background:var(--surface-2)}
@@ -202,6 +226,13 @@ nav::-webkit-scrollbar{display:none}
 .mark.in{background:var(--income-soft);color:var(--income)}
 .mark.out{background:var(--expense-soft);color:var(--expense)}
 .mark.join{background:var(--accent-soft);color:var(--accent-ink)}
+.acts{display:flex;align-items:center;gap:10px;flex:none}
+.acts .money{text-align:right}
+.acts .money .s{white-space:nowrap}
+.btn{white-space:nowrap}
+.two>*{min-width:0}
+.kpi{min-width:0}
+.kpi .big{white-space:nowrap}
 .empty{padding:34px 18px;text-align:center;color:var(--muted);font-size:.9rem}
 .empty .em{font-size:26px;display:block;margin-bottom:8px;opacity:.7}
 
@@ -275,9 +306,40 @@ table.rep tfoot td{font-weight:700;border-top:2px solid var(--border-strong);bor
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#04211d}}
 
 @media (max-width:640px){
-  .kpis{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
   .kpi.hero{grid-column:1 / -1}
+  .kpis.k3 .kpi:last-child{grid-column:1 / -1}
   .two{grid-template-columns:1fr}
+  .kpi{padding:14px}
+  .kpi .big{font-size:clamp(1.3rem,6.2vw,2.1rem)}
+  .kpi.hero .big{font-size:clamp(1.9rem,9vw,2.5rem)}
+  .kpi4{gap:10px}
+  .kpi4 .kpi .big{font-size:clamp(1.15rem,5.4vw,1.55rem)}
+  /* ヘッダーを1行に収める */
+  .hbar{flex-wrap:nowrap;gap:8px;padding:10px 12px}
+  .brand{flex:1;min-width:0;gap:8px}
+  .brand>div{min-width:0}
+  .brand .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .club{max-width:none}
+  .balchip{padding:5px 10px;flex:none}
+  .balchip .val{font-size:1.02rem}
+  .iconbtn{width:34px;height:34px;flex:none}
+  nav{margin-top:10px}
+  .wrap{padding-inline:12px}
+  /* 一覧の行：上に内容、下に金額とボタン */
+  .row{padding:12px 14px}
+  .rows .row:has(> .acts){flex-wrap:wrap;row-gap:8px}
+  .row > .acts{flex:1 0 100%;padding-left:46px;justify-content:flex-end;gap:8px}
+  .row > .acts .money{order:-1;margin-right:auto;text-align:left}
+  .row > .acts .money{flex:1;min-width:0}
+  .row > .acts .money .s{white-space:normal}
+  .row .main .s{overflow-wrap:anywhere}
+  /* 表は横スクロール、文字は折り返さない */
+  table.rep{font-size:.82rem}
+  table.rep th,table.rep td{padding:8px 7px;white-space:nowrap}
+  .section-head h2{font-size:1.1rem}
+  .dlg-body .field.row2{flex-wrap:wrap}
+  .dlg-body .field.row2>div{min-width:130px}
 }
 
 /* ---- print ---- */
@@ -297,14 +359,14 @@ table.rep tfoot td{font-weight:700;border-top:2px solid var(--border-strong);bor
     <div class="brand">
       <div class="logo">🏸</div>
       <div style="min-width:0">
-        <div class="name">シャトル会計</div>
+        <div class="name">ふらっと会計</div>
         <div class="club" id="clubName">バドミントンサークル</div>
       </div>
     </div>
-    <div class="balchip">
-      <span class="lab">現在の残高</span>
+    <button type="button" class="balchip" id="balBtn" title="タップで残高の履歴を表示" aria-label="現在の残高（タップで履歴を表示）">
+      <span class="lab">現在の残高<span class="chev" aria-hidden="true">›</span></span>
       <span class="val tnum" id="hbal">¥0</span>
-    </div>
+    </button>
     <button class="iconbtn" id="themeBtn" title="表示テーマ切替" aria-label="テーマ切替">◐</button>
   </div>
   <div class="wrap" style="padding-block:0 12px">
@@ -340,10 +402,22 @@ let fref=null, remote=false, fseeded=false;
 const uid=()=>Math.random().toString(36).slice(2,9);
 const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const todayStr=()=>{const d=new Date();return d.toISOString().slice(0,10)};
+const pad2=n=>String(n).padStart(2,"0");
+const ymOf=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}`; // 日本時間での「年-月」
+const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const fmtDate=s=>{if(!s)return"";const[y,m,d]=s.split("-");return `${+m}/${+d}`};
 const fmtDateFull=s=>{if(!s)return"";const[y,m,d]=s.split("-");return `${y}年${+m}月${+d}日`};
 const EXP_CATS=["コート代","シャトル代","備品","飲食","交通費","その他"];
+const INC_CATS=["イベント収入","寄付","助成金","物品販売","入会","その他"];
+const isIncome=e=>e.kind==="in";          // 支出タブ内の「収入」項目
+const isPendingPay=e=>!isIncome(e)&&!!e.date&&e.date>todayStr();  // 支払予定日が未来＝まだ引き落とされていない
+const outEntries=()=>state.expenses.filter(e=>!isIncome(e));
+const inEntries=()=>state.expenses.filter(e=>isIncome(e));
+const debitedOut=()=>state.expenses.filter(e=>!isIncome(e)&&!isPendingPay(e));   // 引き落とし済み（残高に反映）
+function pendingPayList(){ // 引き落とし前の支払予定、予定日の早い順
+  return state.expenses.filter(e=>isPendingPay(e)).sort((a,b)=>a.date<b.date?-1:1);
+}
+const pendingPayTotal=()=>state.expenses.filter(e=>isPendingPay(e)).reduce((a,e)=>a+e.amount,0);
 const VENUES=["池田総合スポーツセンター","豊島体育館","柴原体育館","庄内体育館"];
 const COLLECTORS=["こうき","こうせい","はるか","りょうえい","かずや","ゆうと","そらと","なおひろ","みづき","ゆみか","なつき","あづ"];
 const SLOTS=["13:00~17:00","16:30~18:30","18:00~21:00"];
@@ -351,7 +425,7 @@ const SLOTS=["13:00~17:00","16:30~18:30","18:00~21:00"];
 /* ---------- state ---------- */
 function seed(){
   const t=new Date();
-  const ymd=off=>{const d=new Date(t);d.setDate(d.getDate()-off);return d.toISOString().slice(0,10)};
+  const ymd=off=>{const d=new Date(t);d.setDate(d.getDate()-off);return `${ymOf(d)}-${pad2(d.getDate())}`};
   const s=[
     {id:"s1",date:ymd(21),venue:"池田総合スポーツセンター",fee:500,count:5,newMembers:5,entryFee:1500,collector:"こうき",remitted:true,slot:"18:00~21:00"},
     {id:"s2",date:ymd(14),venue:"豊島体育館",fee:500,count:5,newMembers:0,entryFee:1500,collector:"こうせい",remitted:true,slot:"13:00~17:00"},
@@ -363,6 +437,9 @@ function seed(){
     {id:"e2",date:ymd(14),category:"コート代",amount:2400,note:"2時間",advancedBy:"こうせい",reimbursed:true,venue:"豊島体育館",slot:"13:00~17:00"},
     {id:"e3",date:ymd(6),category:"コート代",amount:3000,note:"2時間",advancedBy:"りょうえい",reimbursed:false,venue:"柴原体育館",slot:"18:00~21:00"},
     {id:"e4",date:ymd(6),category:"シャトル代",amount:3200,note:"1ダース",advancedBy:"",reimbursed:false,venue:"",slot:""},
+    {id:"e5",date:ymd(28),category:"イベント収入",amount:12000,note:"夏祭り 出店売上",kind:"in"},
+    {id:"e6",date:ymd(40),category:"寄付",amount:5000,note:"OBより",kind:"in"},
+    {id:"e7",date:ymd(-18),category:"コート代",amount:2800,note:"後日引き落とし",venue:"池田総合スポーツセンター",slot:"18:00~21:00"},
   ];
   return {settings:{clubName:"バドミントンサークル",carryover:5000,entryFee:1500,sessionFee:500},
     sessions:s,expenses:e,_sample:true};
@@ -398,17 +475,32 @@ const entryIncomeTotal=()=>state.sessions.reduce((a,s)=>a+sessionEntry(s),0);
 const newMemberTotal=()=>state.sessions.reduce((a,s)=>a+sessionNew(s),0);
 const feeIncomeTotal=()=>state.sessions.reduce((a,s)=>a+sessionIncome(s),0);
 const extraIncomeTotal=()=>state.sessions.reduce((a,s)=>a+sessionExtra(s),0);
-const expenseTotal=()=>state.expenses.reduce((a,e)=>a+e.amount,0);
-const balance=()=>state.settings.carryover+entryIncomeTotal()+feeIncomeTotal()+extraIncomeTotal()-expenseTotal();
+const expenseTotal=()=>debitedOut().reduce((a,e)=>a+e.amount,0);
+const otherIncomeTotal=()=>inEntries().reduce((a,e)=>a+e.amount,0);
+const balance=()=>state.settings.carryover+entryIncomeTotal()+feeIncomeTotal()+extraIncomeTotal()+otherIncomeTotal()-expenseTotal();
 function advanceList(){
   const map={};
-  state.expenses.filter(e=>e.advancedBy&&!e.reimbursed).forEach(e=>{
+  state.expenses.filter(e=>!isIncome(e)&&e.advancedBy&&!e.reimbursed).forEach(e=>{
     const k=e.advancedBy;map[k]=map[k]||{name:k,n:0,amt:0};map[k].n++;map[k].amt+=e.amount;});
   return Object.values(map).sort((a,b)=>b.amt-a.amt);
 }
-const advanceCount=()=>state.expenses.filter(e=>e.advancedBy&&!e.reimbursed).length;
-const advanceTotal=()=>state.expenses.filter(e=>e.advancedBy&&!e.reimbursed).reduce((a,e)=>a+e.amount,0);
+const advanceCount=()=>state.expenses.filter(e=>!isIncome(e)&&e.advancedBy&&!e.reimbursed).length;
+const advanceTotal=()=>state.expenses.filter(e=>!isIncome(e)&&e.advancedBy&&!e.reimbursed).reduce((a,e)=>a+e.amount,0);
 const sessionTotal=s=>sessionIncome(s)+sessionEntry(s)+sessionExtra(s);
+// 送金日・精算日（日付が記録されていない古いデータは活動日・支出日で計算）
+const remitDateOf=s=>s.remitted?(s.remittedDate||s.date):null;
+const reimDateOf=e=>e.reimbursed?(e.reimbursedDate||e.date):null;
+function accountBalance(){ // 実際の口座残高 = 繰越 + 口座に入った分 − 口座から出た分
+  let b=state.settings.carryover;
+  state.sessions.forEach(s=>{if(s.remitted)b+=sessionTotal(s);});
+  state.expenses.forEach(e=>{
+    if(isIncome(e))b+=e.amount;
+    else if(isPendingPay(e))return;
+    else if(e.advancedBy){if(e.reimbursed)b-=e.amount;}
+    else b-=e.amount;
+  });
+  return b;
+}
 function remitList(){
   const map={};
   state.sessions.filter(s=>!s.remitted&&sessionTotal(s)>0).forEach(s=>{
@@ -423,16 +515,28 @@ function transactions(){
   state.sessions.forEach(s=>{const ne=sessionEntry(s);if(ne)t.push({date:s.date,kind:"入会金",label:(s.venue||"活動")+" 新規入会("+sessionNew(s)+"名)",amount:ne});});
   state.sessions.forEach(s=>{const p=sessionCount(s);if(p&&s.fee)t.push({date:s.date,kind:"参加費",label:(s.venue||"活動")+" 参加費("+p+"名)",amount:p*s.fee});});
   state.sessions.forEach(s=>{const x=sessionExtra(s);if(x)t.push({date:s.date,kind:"特別収入",label:(s.extraLabel?s.extraLabel:(s.venue||"活動")+" 特別収入"),amount:x});});
-  state.expenses.forEach(e=>t.push({date:e.date,kind:"支出",label:e.category+(e.note?" / "+e.note:""),amount:-e.amount}));
+  state.expenses.forEach(e=>{
+    if(isIncome(e))t.push({date:e.date,kind:"その他収入",label:e.category+(e.note?" / "+e.note:""),amount:e.amount});
+    else if(!isPendingPay(e))t.push({date:e.date,kind:"支出",label:e.category+(e.note?" / "+e.note:""),amount:-e.amount});
+  });
   return t.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
 }
-const inRange=(d,r)=>{const now=new Date();if(r==="all")return true;if(r==="year")return d.slice(0,4)===String(now.getFullYear());if(r==="month")return d.slice(0,7)===now.toISOString().slice(0,7);return true;};
+function fiscalYear(){ // 今の年度 {y:年度, start:"YYYY-MM-01", end:"翌年度の開始日"}
+  const fs=Math.min(12,Math.max(1,parseInt(state.settings.fiscalStart)||4));
+  const now=new Date();const y=(now.getMonth()+1)>=fs?now.getFullYear():now.getFullYear()-1;
+  return {y,fs,start:`${y}-${pad2(fs)}-01`,end:`${y+1}-${pad2(fs)}-01`};
+}
+const inRange=(d,r)=>{if(r==="all")return true;
+  if(r==="year")return d.slice(0,4)===todayStr().slice(0,4);
+  if(r==="month")return d.slice(0,7)===todayStr().slice(0,7);
+  if(r==="fy"){const f=fiscalYear();return d>=f.start&&d<f.end;}
+  return true;};
 
 /* ---------- router ---------- */
 const TABS=[
   {id:"dash",label:"ダッシュボード",icon:"◎"},
   {id:"sessions",label:"活動記録",icon:"🗓"},
-  {id:"expenses",label:"支出",icon:"🧾"},
+  {id:"expenses",label:"収入・支出",icon:"🧾"},
   {id:"report",label:"報告",icon:"📊"},
   {id:"analysis",label:"分析",icon:"📈"},
   {id:"settings",label:"設定",icon:"⚙"},
@@ -481,12 +585,13 @@ function render(){
 
 /* ===== Dashboard ===== */
 function viewDash(v){
-  const now=new Date();const ym=now.toISOString().slice(0,7);
+  const now=new Date();const ym=todayStr().slice(0,7);
   const tx=transactions();
   const monthIn=tx.filter(t=>t.amount>0&&t.date.slice(0,7)===ym).reduce((a,t)=>a+t.amount,0);
   const monthOut=tx.filter(t=>t.amount<0&&t.date.slice(0,7)===ym).reduce((a,t)=>a-t.amount,0);
   const adv=advanceList();
   const rem=remitList();
+  const pend=pendingPayList();
   const recent=tx.slice(0,6);
   v.innerHTML=`
   <div class="section-head">
@@ -495,22 +600,34 @@ function viewDash(v){
     <button class="btn" id="qs">＋ 活動を記録</button>
   </div>
   <div class="kpis">
-    <div class="kpi hero">
-      <div class="lab">現在の残高</div>
+    <div class="kpi hero" id="heroBal" role="button" tabindex="0" title="タップで残高の履歴を表示" style="cursor:pointer">
+      <div class="lab">現在の残高 <span aria-hidden="true">›</span></div>
       <div class="big tnum">${yen(balance())}</div>
-      <div class="foot">繰越 ${yen(state.settings.carryover)} ＋ 収入 ${yen(entryIncomeTotal()+feeIncomeTotal()+extraIncomeTotal())} − 支出 ${yen(expenseTotal())}</div>
+      <div class="foot" style="margin-bottom:4px">実際の口座残高 <b class="tnum">${yen(accountBalance())}</b>（送金待ち・未精算の立替を除く）</div>
+      <div class="foot">繰越 ${yen(state.settings.carryover)} ＋ 収入 ${yen(entryIncomeTotal()+feeIncomeTotal()+extraIncomeTotal()+otherIncomeTotal())} − 支出 ${yen(expenseTotal())}</div>
     </div>
-    <div class="kpi">
-      <div class="lab">今月の収入</div>
+    <div class="kpi" data-month="${ym}" data-kind="in" role="button" tabindex="0" title="タップで今月の収入を表示" style="cursor:pointer">
+      <div class="lab">今月の収入 <span aria-hidden="true">›</span></div>
       <div class="big tnum pos">${yen(monthIn)}</div>
       <div class="foot">${now.getMonth()+1}月</div>
     </div>
-    <div class="kpi">
-      <div class="lab">今月の支出</div>
+    <div class="kpi" data-month="${ym}" data-kind="out" role="button" tabindex="0" title="タップで今月の支出を表示" style="cursor:pointer">
+      <div class="lab">今月の支出 <span aria-hidden="true">›</span></div>
       <div class="big tnum neg">${yen(monthOut)}</div>
       <div class="foot">${now.getMonth()+1}月</div>
     </div>
   </div>
+  ${pend.length?`<div class="card">
+    <div class="pad" style="padding-bottom:6px"><h3 style="font-size:1rem">支払予定（引き落とし前）</h3></div>
+    <div class="rows">${pend.map(e=>`
+      <div class="row">
+        <div class="mark join">⏳</div>
+        <div class="main"><div class="t">${esc(e.category)}${e.venue?` <span class="s">/ ${esc(e.venue)}</span>`:e.note?` <span class="s">/ ${esc(e.note)}</span>`:""}</div>
+          <div class="s">${fmtDateFull(e.date)} 引き落とし予定</div></div>
+        <span class="pill due tnum">${yen(e.amount)}</span>
+      </div>`).join("")}</div>
+    <div class="pad" style="padding-top:12px;color:var(--muted);font-size:.8rem">合計 <b class="tnum">${yen(pendingPayTotal())}</b> が引き落とし待ちです。各予定日を過ぎると自動で残高から引かれます。</div>
+  </div>`:""}
   <div class="two">
     <div class="card">
       <div class="pad" style="padding-bottom:6px"><h3 style="font-size:1rem">口座への送金待ち</h3></div>
@@ -541,6 +658,9 @@ function viewDash(v){
     :`<div class="empty"><span class="em">🗒</span>まだ記録がありません</div>`}
   </div>`;
   $("#qs").onclick=()=>openSession();
+  const hb=$("#heroBal");hb.onclick=()=>openHistory();hb.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openHistory();}};
+  $$("[data-month]",v).forEach(k=>{const m=k.dataset.month,kd=k.dataset.kind;k.onclick=()=>openHistory(m,kd);
+    k.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openHistory(m,kd);}};});
 }
 function rowTx(t){
   const cls=t.kind==="支出"?"out":t.kind==="入会金"?"join":"in";
@@ -571,17 +691,19 @@ function viewSessions(v){
         <div class="t">${esc(s.venue||"（会場未設定）")}${sessionExtra(s)&&s.extraLabel?` <span class="s">/ ${esc(s.extraLabel)}</span>`:""}</div>
         <div class="s">${fmtDateFull(s.date)} ・ 参加${sessionCount(s)}名${sessionNew(s)?` ・ 新規入会${sessionNew(s)}名`:""}${s.collector?` ・ 集金：${esc(s.collector)}`:""}</div>
       </div>
-      <div style="text-align:right">
+      <div class="acts">
+      <div class="money">
         <div class="amt pos tnum">${yen(total)}</div>
         ${br.length?`<div class="s">参加費 ${yen(sessionIncome(s))}＋${br.join("＋")}</div>`:""}
       </div>
-      ${total>0?(s.remitted?`<button class="pill ok no-print" data-remit="${s.id}" title="クリックで送金待ちに戻す">✓ 送金済</button>`:`<button class="pill due no-print" data-remit="${s.id}" title="クリックで送金済にする">送金待ち</button>`):""}
+      ${total>0?(s.remitted?`<button class="pill ok no-print" data-remit="${s.id}" title="クリックで送金待ちに戻す">✓ ${s.remittedDate?fmtDate(s.remittedDate)+" ":""}送金済</button>`:`<button class="pill due no-print" data-remit="${s.id}" title="クリックで送金済にする">送金待ち</button>`):""}
       <button class="btn sm ghost no-print" data-edit="${s.id}">編集</button>
+      </div>
     </div>`;}).join("")}</div></div>`
   :`<div class="card"><div class="empty"><span class="em">🗓</span>まだ活動記録がありません。<br>「＋ 活動を記録」から最初の練習を登録しましょう。</div></div>`}`;
   $("#add").onclick=()=>openSession();
   $$("[data-edit]",v).forEach(b=>b.onclick=()=>openSession(b.dataset.edit));
-  $$("[data-remit]",v).forEach(b=>b.onclick=()=>{const s=state.sessions.find(x=>x.id===b.dataset.remit);if(s){s.remitted=!s.remitted;commit();}});
+  $$("[data-remit]",v).forEach(b=>b.onclick=()=>{const s=state.sessions.find(x=>x.id===b.dataset.remit);if(s){s.remitted=!s.remitted;if(s.remitted)s.remittedDate=todayStr();else delete s.remittedDate;commit();}});
 }
 
 function openSession(id){
@@ -612,7 +734,9 @@ function openSession(id){
         <select id="f-collector"><option value="">（未選択）</option>${COLLECTORS.map(x=>`<option ${editing&&editing.collector===x?"selected":""}>${x}</option>`).join("")}<option value="__other" ${editing&&editing.collector&&!COLLECTORS.includes(editing.collector)?"selected":""}>その他（自由入力）</option></select>
         <input type="text" id="f-collector-other" placeholder="名前を入力" value="${editing&&editing.collector&&!COLLECTORS.includes(editing.collector)?esc(editing.collector):""}" style="margin-top:8px;${editing&&editing.collector&&!COLLECTORS.includes(editing.collector)?"":"display:none"}"></div>
       <div class="field"><div class="check"><input type="checkbox" id="f-remit" ${editing&&editing.remitted?"checked":""}>
-        <label for="f-remit">集金分を口座に送金済み</label></div></div>
+        <label for="f-remit">集金分を口座に送金済み</label></div>
+        <div id="f-rdwrap" style="margin-top:6px;${editing&&editing.remitted?"":"display:none"}"><label for="f-rdate" style="font-size:.8rem;color:var(--muted)">口座に送金した日</label>
+          <input type="date" id="f-rdate" value="${editing&&editing.remitted?(editing.remittedDate||editing.date):todayStr()}"></div></div>
       <div class="field"><div class="calc-note" id="f-calc"></div></div>
     </div>
     <div class="dlg-foot">
@@ -627,6 +751,8 @@ function openSession(id){
     const pf=c*f,en=nm*efRate;
     calc.innerHTML=`この回の収入：<b class="tnum">${yen(pf+en+ex)}</b> <span style="color:var(--faint)">（参加費 ${yen(pf)}${en?` ＋ 入会金 ${yen(en)}`:""}${ex?` ＋ 特別収入 ${yen(ex)}`:""}）</span>`;};
   feeEl.oninput=updCalc;countEl.oninput=updCalc;newEl.oninput=updCalc;extraEl.oninput=updCalc;updCalc();
+  const remitEl=$("#f-remit",dlg),rdWrap=$("#f-rdwrap",dlg),rdEl=$("#f-rdate",dlg);
+  remitEl.onchange=()=>{rdWrap.style.display=remitEl.checked?"":"none";if(remitEl.checked&&!rdEl.value)rdEl.value=todayStr();};
   $("#f-cancel",dlg).onclick=()=>dlg.close();
   const venueSel=$("#f-venue",dlg),venueOther=$("#f-venue-other",dlg);
   venueSel.onchange=()=>{const o=venueSel.value==="__other";venueOther.style.display=o?"":"none";if(o)venueOther.focus();};
@@ -640,9 +766,10 @@ function openSession(id){
     const rec={id:editing?editing.id:uid(),date:$("#f-date",dlg).value||todayStr(),venue,
       fee:Math.max(0,parseInt(feeEl.value)||0),count:Math.max(0,parseInt(countEl.value)||0),
       newMembers:Math.max(0,parseInt(newEl.value)||0),entryFee:efRate,
-      collector:collSel.value==="__other"?collOther.value.trim():collSel.value,remitted:$("#f-remit",dlg).checked,
+      collector:collSel.value==="__other"?collOther.value.trim():collSel.value,remitted:remitEl.checked,
       slot:slotSel.value==="__other"?slotOther.value.trim():slotSel.value,
       extraLabel:$("#f-extra-label",dlg).value.trim(),extra:Math.max(0,parseInt(extraEl.value)||0)};
+    if(rec.remitted)rec.remittedDate=rdEl.value||todayStr();
     if(editing)state.sessions=state.sessions.map(s=>s.id===id?rec:s);else state.sessions.push(rec);
     commit();dlg.close();
   };
@@ -653,38 +780,50 @@ function viewExpenses(v){
   const list=[...state.expenses].sort((a,b)=>a.date<b.date?1:-1);
   v.innerHTML=`
   <div class="section-head">
-    <h2>支出</h2>
-    <span class="sub">合計 ${yen(expenseTotal())}</span>
+    <h2>収入・支出</h2>
+    <span class="sub">活動以外 ・ 収入 ${yen(otherIncomeTotal())}／支出 ${yen(expenseTotal())}${pendingPayTotal()?` ・ 支払予定 ${yen(pendingPayTotal())}`:""}</span>
     <div class="spacer"></div>
-    <button class="btn" id="add">＋ 支出を記録</button>
+    <button class="btn" id="add">＋ 記録する</button>
   </div>
   ${list.length?`<div class="card"><div class="rows">${list.map(e=>{
-    const adv=e.advancedBy||"";
+    const inc=isIncome(e),adv=(!inc&&e.advancedBy)?e.advancedBy:"",pend=isPendingPay(e);
     return `<div class="row">
-      <div class="mark out">🧾</div>
+      <div class="mark ${inc?"in":pend?"join":"out"}">${inc?"¥":pend?"⏳":"🧾"}</div>
       <div class="main"><div class="t">${esc(e.category)}${e.note?` <span class="s">/ ${esc(e.note)}</span>`:""}</div>
-        <div class="s">${fmtDateFull(e.date)}${e.venue?` ・ ${esc(e.venue)}`:""}${e.slot?` ・ ${esc(e.slot)}`:""}${adv?` ・ 立替：${esc(adv)}`:""}</div></div>
-      ${adv?(e.reimbursed?`<button class="pill ok no-print" data-toggle="${e.id}" title="クリックで精算待ちに戻す">✓ 精算済</button>`:`<button class="pill due no-print" data-toggle="${e.id}" title="クリックで精算済にする">精算待ち</button>`):""}
-      <div class="amt neg tnum">−${yen(e.amount)}</div>
+        <div class="s">${fmtDateFull(e.date)}${pend?"引き落とし予定":""}${(!inc&&e.venue)?` ・ ${esc(e.venue)}`:""}${(!inc&&e.slot)?` ・ ${esc(e.slot)}`:""}${adv?` ・ 立替：${esc(adv)}`:""}</div></div>
+      <div class="acts">
+      ${pend?`<span class="pill due">支払予定</span>`:adv?(e.reimbursed?`<button class="pill ok no-print" data-toggle="${e.id}" title="クリックで精算待ちに戻す">✓ ${e.reimbursedDate?fmtDate(e.reimbursedDate)+" ":""}精算済</button>`:`<button class="pill due no-print" data-toggle="${e.id}" title="クリックで精算済にする">精算待ち</button>`):""}
+      <div class="money"><div class="amt ${inc?"pos":pend?"":"neg"} tnum" ${pend?'style="color:var(--muted)"':""}>${inc?"＋":"−"}${yen(e.amount)}</div></div>
       <button class="btn sm ghost no-print" data-edit="${e.id}">編集</button>
-    </div>`;}).join("")}</div></div>`
-  :`<div class="card"><div class="empty"><span class="em">🧾</span>支出の記録がありません。<br>コート代やシャトル代を「＋ 支出を記録」から登録できます。</div></div>`}`;
+      </div>
+    </div>`;}).join("")}</div></div>
+  ${pendingPayTotal()?`<p style="color:var(--faint);font-size:.76rem;margin:4px 2px 0">⏳「支払予定」は引き落とし日（設定した日付）を過ぎると自動で残高に反映されます。それまでは残高・支出合計に含まれません。</p>`:""}`
+  :`<div class="card"><div class="empty"><span class="em">🧾</span>記録がありません。<br>コート代などの支出や、イベント収入・寄付などの収入を「＋ 記録する」から登録できます。</div></div>`}`;
   $("#add").onclick=()=>openExpense();
   $$("[data-edit]",v).forEach(b=>b.onclick=()=>openExpense(b.dataset.edit));
-  $$("[data-toggle]",v).forEach(b=>b.onclick=()=>{const e=state.expenses.find(x=>x.id===b.dataset.toggle);if(e&&e.advancedBy){e.reimbursed=!e.reimbursed;commit();}});
+  $$("[data-toggle]",v).forEach(b=>b.onclick=()=>{const e=state.expenses.find(x=>x.id===b.dataset.toggle);if(e&&e.advancedBy){e.reimbursed=!e.reimbursed;if(e.reimbursed)e.reimbursedDate=todayStr();else delete e.reimbursedDate;commit();}});
 }
 function openExpense(id){
   const ed=id?state.expenses.find(e=>e.id===id):null;
+  let kind=ed?(isIncome(ed)?"in":"out"):"out";
   const dlg=makeDialog();
+  const catOpts=(k,cur)=>(k==="in"?INC_CATS:EXP_CATS).map(c=>`<option ${cur===c?"selected":""}>${c}</option>`).join("");
+  const courtShow=kind==="out"&&(ed?ed.category:EXP_CATS[0])==="コート代";
   dlg.innerHTML=`
-    <div class="dlg-head"><h3>${ed?"支出を編集":"支出を記録"}</h3></div>
+    <div class="dlg-head"><h3>${ed?"記録を編集":"記録する"}</h3></div>
     <div class="dlg-body">
+      <div class="field"><label>区分</label>
+        <div class="seg" id="e-kind" style="align-self:flex-start">
+          <button type="button" data-k="out" ${kind==="out"?'aria-pressed="true"':'aria-pressed="false"'}>支出</button>
+          <button type="button" data-k="in" ${kind==="in"?'aria-pressed="true"':'aria-pressed="false"'}>収入</button>
+        </div></div>
       <div class="field row2">
-        <div><label for="e-date">日付</label><input type="date" id="e-date" value="${ed?ed.date:todayStr()}"></div>
+        <div><label for="e-date">日付／引き落とし予定日</label><input type="date" id="e-date" value="${ed?ed.date:todayStr()}"></div>
         <div><label for="e-amt">金額</label><input type="number" id="e-amt" min="0" step="100" value="${ed?ed.amount:""}" placeholder="0"></div>
       </div>
-      <div class="field"><label for="e-cat">項目</label><select id="e-cat">${EXP_CATS.map(c=>`<option ${ed&&ed.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
-      <div id="e-court" class="field" style="gap:14px;${(ed?ed.category:EXP_CATS[0])==="コート代"?"":"display:none"}">
+      <div class="field" id="e-duewrap" style="display:none"><div class="calc-note" id="e-due" style="background:var(--warn-soft)"></div></div>
+      <div class="field"><label for="e-cat">項目</label><select id="e-cat">${catOpts(kind,ed?ed.category:"")}</select></div>
+      <div id="e-court" class="field" style="gap:14px;${courtShow?"":"display:none"}">
         <div class="field"><label for="e-venue">体育館</label>
           <select id="e-venue"><option value="">（未選択）</option>${VENUES.map(x=>`<option ${ed&&ed.venue===x?"selected":""}>${x}</option>`).join("")}<option value="__other" ${ed&&ed.venue&&!VENUES.includes(ed.venue)?"selected":""}>その他（自由入力）</option></select>
           <input type="text" id="e-venue-other" placeholder="会場名を入力" value="${ed&&ed.venue&&!VENUES.includes(ed.venue)?esc(ed.venue):""}" style="margin-top:8px;${ed&&ed.venue&&!VENUES.includes(ed.venue)?"":"display:none"}"></div>
@@ -692,11 +831,15 @@ function openExpense(id){
           <select id="e-slot"><option value="">（未設定）</option>${SLOTS.map(x=>`<option ${ed&&ed.slot===x?"selected":""}>${x}</option>`).join("")}<option value="__other" ${ed&&ed.slot&&!SLOTS.includes(ed.slot)?"selected":""}>その他（入力）</option></select>
           <input type="text" id="e-slot-other" placeholder="例）10:00~12:00" value="${ed&&ed.slot&&!SLOTS.includes(ed.slot)?esc(ed.slot):""}" style="margin-top:8px;${ed&&ed.slot&&!SLOTS.includes(ed.slot)?"":"display:none"}"></div>
       </div>
-      <div class="field"><label for="e-note">メモ（任意）</label><input type="text" id="e-note" value="${ed?esc(ed.note):""}" placeholder="例）2時間分"></div>
-      <div class="field"><label for="e-adv">立て替えた人（任意）<span class="hint"> … 誰かが先に払った場合に名前を入力</span></label>
-        <input type="text" id="e-adv" value="${ed&&ed.advancedBy?esc(ed.advancedBy):""}" placeholder="例）りょうえい"></div>
-      <div class="field"><div class="check"><input type="checkbox" id="e-reim" ${ed&&ed.reimbursed?"checked":""} ${ed&&ed.advancedBy?"":"disabled"}>
-        <label for="e-reim">この立替を精算した（本人に返金済み）</label></div></div>
+      <div class="field"><label for="e-note">メモ（任意）</label><input type="text" id="e-note" value="${ed?esc(ed.note):""}" placeholder="例）夏祭り出店 / 2時間分 など"></div>
+      <div id="e-advwrap" style="flex-direction:column;gap:14px;display:${kind==="in"?"none":"flex"}">
+        <div class="field"><label for="e-adv">立て替えた人（任意）<span class="hint"> … 誰かが先に払った場合に名前を入力</span></label>
+          <input type="text" id="e-adv" value="${ed&&ed.advancedBy?esc(ed.advancedBy):""}" placeholder="例）りょうえい"></div>
+        <div class="field"><div class="check"><input type="checkbox" id="e-reim" ${ed&&ed.reimbursed?"checked":""} ${ed&&ed.advancedBy?"":"disabled"}>
+          <label for="e-reim">この立替を精算した（本人に返金済み）</label></div>
+          <div id="e-rdwrap" style="margin-top:6px;${ed&&ed.reimbursed?"":"display:none"}"><label for="e-rdate" style="font-size:.8rem;color:var(--muted)">口座から返金した日</label>
+            <input type="date" id="e-rdate" value="${ed&&ed.reimbursed?(ed.reimbursedDate||ed.date):todayStr()}"></div></div>
+      </div>
     </div>
     <div class="dlg-foot">
       ${ed?`<button class="btn danger sm" id="e-del" style="margin-right:auto">削除</button>`:""}
@@ -705,24 +848,44 @@ function openExpense(id){
     </div>`;
   dlg.showModal();
   $("#e-cancel",dlg).onclick=()=>dlg.close();
+  const catSel=$("#e-cat",dlg),court=$("#e-court",dlg),advwrap=$("#e-advwrap",dlg);
   const advEl=$("#e-adv",dlg),reimEl=$("#e-reim",dlg);
-  const updAdv=()=>{const has=advEl.value.trim()!=="";reimEl.disabled=!has;if(!has)reimEl.checked=false;};
+  const rdWrap=$("#e-rdwrap",dlg),rdEl=$("#e-rdate",dlg);
+  const updAdv=()=>{const has=advEl.value.trim()!=="";reimEl.disabled=!has;if(!has)reimEl.checked=false;rdWrap.style.display=reimEl.checked?"":"none";};
+  reimEl.onchange=()=>{updAdv();if(reimEl.checked&&!rdEl.value)rdEl.value=todayStr();};
   advEl.oninput=updAdv;
-  const catSel=$("#e-cat",dlg),court=$("#e-court",dlg);
-  catSel.onchange=()=>{court.style.display=catSel.value==="コート代"?"":"none";};
+  const updCourt=()=>{court.style.display=(kind==="out"&&catSel.value==="コート代")?"":"none";};
+  catSel.onchange=updCourt;
+  const dateEl=$("#e-date",dlg),dueWrap=$("#e-duewrap",dlg),dueEl=$("#e-due",dlg);
+  const updDue=()=>{const future=kind==="out"&&dateEl.value&&dateEl.value>todayStr();
+    dueWrap.style.display=future?"":"none";
+    if(future)dueEl.innerHTML=`⏳ <b>支払予定</b>：${fmtDateFull(dateEl.value)} に自動で引き落とされます。それまで残高・支出には含まれません（後日引き落としの体育館代などに）。`;};
+  dateEl.oninput=updDue;updDue();
+  $$("#e-kind button",dlg).forEach(btn=>btn.onclick=()=>{
+    kind=btn.dataset.k;
+    $$("#e-kind button",dlg).forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===kind?"true":"false"));
+    catSel.innerHTML=(kind==="in"?INC_CATS:EXP_CATS).map(c=>`<option>${c}</option>`).join("");
+    advwrap.style.display=kind==="in"?"none":"flex";
+    updCourt();updDue();
+  });
   const evSel=$("#e-venue",dlg),evOther=$("#e-venue-other",dlg);
   evSel.onchange=()=>{const o=evSel.value==="__other";evOther.style.display=o?"":"none";if(o)evOther.focus();};
   const esSel=$("#e-slot",dlg),esOther=$("#e-slot-other",dlg);
   esSel.onchange=()=>{const o=esSel.value==="__other";esOther.style.display=o?"":"none";if(o)esOther.focus();};
-  if(ed)$("#e-del",dlg).onclick=()=>{if(confirm("この支出を削除しますか？")){state.expenses=state.expenses.filter(e=>e.id!==id);commit();dlg.close();}};
+  if(ed)$("#e-del",dlg).onclick=()=>{if(confirm("この記録を削除しますか？")){state.expenses=state.expenses.filter(e=>e.id!==id);commit();dlg.close();}};
   $("#e-save",dlg).onclick=()=>{
     const amt=Math.max(0,parseInt($("#e-amt",dlg).value)||0);if(!amt){$("#e-amt",dlg).focus();return;}
-    const advancedBy=advEl.value.trim();
-    const isCourt=catSel.value==="コート代";
-    const venue=isCourt?(evSel.value==="__other"?evOther.value.trim():evSel.value):"";
-    const slot=isCourt?(esSel.value==="__other"?esOther.value.trim():esSel.value):"";
-    const rec={id:ed?ed.id:uid(),date:$("#e-date",dlg).value||todayStr(),category:catSel.value,amount:amt,note:$("#e-note",dlg).value.trim(),
-      advancedBy,reimbursed:advancedBy?reimEl.checked:false,venue,slot};
+    const base={id:ed?ed.id:uid(),date:$("#e-date",dlg).value||todayStr(),kind,category:catSel.value,amount:amt,note:$("#e-note",dlg).value.trim()};
+    let rec;
+    if(kind==="in"){rec={...base,advancedBy:"",reimbursed:false,venue:"",slot:""};}
+    else{
+      const advancedBy=advEl.value.trim();
+      const isCourt=catSel.value==="コート代";
+      const venue=isCourt?(evSel.value==="__other"?evOther.value.trim():evSel.value):"";
+      const slot=isCourt?(esSel.value==="__other"?esOther.value.trim():esSel.value):"";
+      rec={...base,advancedBy,reimbursed:advancedBy?reimEl.checked:false,venue,slot};
+      if(rec.reimbursed)rec.reimbursedDate=rdEl.value||todayStr();
+    }
     if(ed)state.expenses=state.expenses.map(e=>e.id===id?rec:e);else state.expenses.push(rec);
     commit();dlg.close();
   };
@@ -736,11 +899,13 @@ function viewReport(v){
   const newCount=inR.reduce((a,s)=>a+sessionNew(s),0);
   const feeSum=inR.reduce((a,s)=>a+sessionIncome(s),0);
   const extraSum=inR.reduce((a,s)=>a+sessionExtra(s),0);
-  const expByCat={};state.expenses.filter(e=>inRange(e.date,r)).forEach(e=>expByCat[e.category]=(expByCat[e.category]||0)+e.amount);
+  const otherIncSum=state.expenses.filter(e=>isIncome(e)&&inRange(e.date,r)).reduce((a,e)=>a+e.amount,0);
+  const expByCat={};state.expenses.filter(e=>!isIncome(e)&&!isPendingPay(e)&&inRange(e.date,r)).forEach(e=>expByCat[e.category]=(expByCat[e.category]||0)+e.amount);
   const expSum=Object.values(expByCat).reduce((a,b)=>a+b,0);
-  const incSum=entrySum+feeSum+extraSum;
+  const incSum=entrySum+feeSum+extraSum+otherIncSum;
   const net=incSum-expSum;
-  const rangeLabel={all:"全期間",year:"今年",month:"今月"}[r];
+  const fy=fiscalYear();
+  const rangeLabel={all:"全期間",year:"今年",month:"今月",fy:`${fy.y}年度`}[r];
   v.innerHTML=`
   <div class="section-head">
     <h2>会計報告</h2>
@@ -748,6 +913,7 @@ function viewReport(v){
     <div class="seg no-print" id="rng">
       <button data-r="month" ${r==="month"?'aria-pressed="true"':""}>今月</button>
       <button data-r="year" ${r==="year"?'aria-pressed="true"':""}>今年</button>
+      <button data-r="fy" ${r==="fy"?'aria-pressed="true"':""}>今年度</button>
       <button data-r="all" ${r==="all"?'aria-pressed="true"':""}>全期間</button>
     </div>
     <button class="btn ghost sm no-print" id="print">🖨 印刷</button>
@@ -755,10 +921,10 @@ function viewReport(v){
   </div>
 
   <div class="card pad" style="display:flex;flex-direction:column;gap:2px">
-    <div style="color:var(--muted);font-size:.82rem">${esc(state.settings.clubName)} ・ ${rangeLabel}の収支（作成日 ${fmtDateFull(todayStr())}）</div>
+    <div style="color:var(--muted);font-size:.82rem">${esc(state.settings.clubName)} ・ ${rangeLabel}の収支${r==="fy"?`（${fy.y}年${fy.fs}月〜${fy.fs===1?"12月":`${fy.y+1}年${fy.fs-1}月`}）`:""}（作成日 ${fmtDateFull(todayStr())}）</div>
   </div>
 
-  <div class="kpis">
+  <div class="kpis k3">
     <div class="kpi"><div class="lab">収入</div><div class="big tnum pos">${yen(incSum)}</div></div>
     <div class="kpi"><div class="lab">支出</div><div class="big tnum neg">${yen(expSum)}</div></div>
     <div class="kpi"><div class="lab">差引</div><div class="big tnum ${net<0?"neg":"pos"}">${net<0?"−":"＋"}${yen(Math.abs(net))}</div></div>
@@ -771,6 +937,7 @@ function viewReport(v){
         <div class="row"><div class="main"><div class="t">参加費</div></div><div class="amt pos tnum">${yen(feeSum)}</div></div>
         <div class="row"><div class="main"><div class="t">入会金（新規${newCount}名）</div></div><div class="amt pos tnum">${yen(entrySum)}</div></div>
         ${extraSum?`<div class="row"><div class="main"><div class="t">特別収入（合宿費など）</div></div><div class="amt pos tnum">${yen(extraSum)}</div></div>`:""}
+        ${otherIncSum?`<div class="row"><div class="main"><div class="t">その他の収入（イベント・寄付等）</div></div><div class="amt pos tnum">${yen(otherIncSum)}</div></div>`:""}
       </div>
     </div>
     <div class="card">
@@ -807,10 +974,10 @@ function viewReport(v){
 function monthlyChart(r){
   // last up to 6 months buckets
   const months=[];const now=new Date();
-  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.toISOString().slice(0,7));}
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(ymOf(d));}
   const inc={},exp={};months.forEach(m=>{inc[m]=0;exp[m]=0;});
   state.sessions.forEach(s=>{const k=s.date.slice(0,7);if(k in inc)inc[k]+=sessionTotal(s);});
-  state.expenses.forEach(e=>{const k=e.date.slice(0,7);if(k in exp)exp[k]+=e.amount;});
+  state.expenses.forEach(e=>{const k=e.date.slice(0,7);if(k in exp){if(isIncome(e))inc[k]+=e.amount;else if(!isPendingPay(e))exp[k]+=e.amount;}});
   const max=Math.max(1,...months.map(m=>Math.max(inc[m],exp[m])));
   const W=Math.max(340,months.length*92),H=180,padB=34,padT=10,padL=44,plot=H-padB-padT,gw=(W-padL-10)/months.length;
   const y=val=>padT+plot-(val/max)*plot;
@@ -885,7 +1052,7 @@ function viewAnalysis(v){
   // venue aggregation
   const vm={};const vRow=name=>vm[name]=vm[name]||{venue:name,n:0,part:0,rev:0,exp:0};
   ss.forEach(s=>{const r=vRow(s.venue||"（未設定）");r.n++;r.part+=sessionCount(s);r.rev+=sessionIncome(s);});
-  state.expenses.forEach(e=>{let name;if(e.venue)name=e.venue;else{const day=sessByDate[e.date];name=(day&&day.length)?(day[0].venue||"（未設定）"):"その他（活動日以外）";}vRow(name).exp+=e.amount;});
+  state.expenses.forEach(e=>{if(isIncome(e)||isPendingPay(e))return;let name;if(e.venue)name=e.venue;else{const day=sessByDate[e.date];name=(day&&day.length)?(day[0].venue||"（未設定）"):"その他（活動日以外）";}vRow(name).exp+=e.amount;});
   const venues=Object.values(vm).map(r=>({...r,profit:r.rev-r.exp,avg:r.n?r.part/r.n:0})).sort((a,b)=>b.rev-a.rev);
   // totals
   const nS=ss.length;
@@ -912,7 +1079,7 @@ function viewAnalysis(v){
   // monthly profit
   const mon={};
   ss.forEach(s=>{const k=s.date.slice(0,7);(mon[k]=mon[k]||{inc:0,exp:0}).inc+=sessionTotal(s);});
-  state.expenses.forEach(e=>{const k=e.date.slice(0,7);(mon[k]=mon[k]||{inc:0,exp:0}).exp+=e.amount;});
+  state.expenses.forEach(e=>{const k=e.date.slice(0,7);const m=(mon[k]=mon[k]||{inc:0,exp:0});if(isIncome(e))m.inc+=e.amount;else if(!isPendingPay(e))m.exp+=e.amount;});
   const monData=Object.keys(mon).sort().map(k=>({x:(+k.slice(5))+"月",y:mon[k].inc-mon[k].exp}));
 
   v.innerHTML=`
@@ -983,14 +1150,17 @@ function viewSettings(v){
       <div><label for="st-carry">繰越金（開始残高）</label><input type="number" id="st-carry" step="100" value="${s.carryover}"></div>
       <div><label for="st-entry">入会金</label><input type="number" id="st-entry" step="100" value="${s.entryFee}"></div>
     </div>
-    <div class="field"><label for="st-fee">参加費（1回・1名）</label><input type="number" id="st-fee" step="50" value="${s.sessionFee}"></div>
+    <div class="field row2">
+      <div><label for="st-fee">参加費（1回・1名）</label><input type="number" id="st-fee" step="50" value="${s.sessionFee}"></div>
+      <div><label for="st-fs">年度の始まり</label><select id="st-fs">${Array.from({length:12},(_,i)=>i+1).map(m=>`<option value="${m}" ${(parseInt(s.fiscalStart)||4)===m?"selected":""}>${m}月</option>`).join("")}</select></div>
+    </div>
     <div><button class="btn" id="st-save">設定を保存</button> <span id="st-msg" style="color:var(--income);font-size:.82rem;margin-left:8px"></span></div>
     <p style="color:var(--faint);font-size:.72rem;margin:0">※ 入会金・参加費を変えても、これまでに記録した金額はそのまま残ります（変更後の記録に反映されます）。</p>
   </div>
 
   <div class="card pad" style="display:flex;flex-direction:column;gap:14px">
     <h3 style="font-size:1rem">データのバックアップ・引き継ぎ</h3>
-    <p style="color:var(--muted);font-size:.85rem;margin:0">データはこの端末のブラウザ内に保存されます。機種変更や次期会計への引き継ぎのときは、下のテキストをコピーして保管し、新しい端末に貼り付けて読み込んでください。</p>
+    <p style="color:var(--muted);font-size:.85rem;margin:0">データはサーバー（Firebase）に保存され、リンクを開いた全員で共有されています。念のための控えや次期会計への引き継ぎには、下のバックアップをコピーして保管してください。読み込むと全員のデータが上書きされます。</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn ghost sm" id="exp">📋 バックアップを表示</button>
       <button class="btn ghost sm" id="imp">📥 バックアップから読み込み</button>
@@ -1009,6 +1179,7 @@ function viewSettings(v){
     s.carryover=parseInt($("#st-carry").value)||0;
     s.entryFee=Math.max(0,parseInt($("#st-entry").value)||0);
     s.sessionFee=Math.max(0,parseInt($("#st-fee").value)||0);
+    s.fiscalStart=parseInt($("#st-fs").value)||4;
     save();refreshChrome();$("#st-msg").textContent="保存しました ✓";setTimeout(()=>{if($("#st-msg"))$("#st-msg").textContent="";},1800);
   };
   $("#exp").onclick=()=>{
@@ -1058,6 +1229,101 @@ function showCSV(){
   $("#c-close",dlg).onclick=()=>dlg.close();
   $("#c-copy",dlg).onclick=()=>{box.select();try{navigator.clipboard.writeText(csv);}catch(e){document.execCommand("copy");}$("#c-copy",dlg).textContent="コピー✓";};
 }
+
+/* ---------- 残高の履歴 ---------- */
+// mode "acct": 実際に口座が動いた日で並べる（送金日・精算日）。 mode "book": 記録した日付で並べる（帳簿）
+function ledger(mode){
+  const items=[];
+  const noDate=`<span class="pill off">日付未記録</span>`;
+  state.sessions.forEach(s=>{
+    const amt=sessionTotal(s);if(!amt)return;
+    const br=[];
+    if(sessionCount(s)&&s.fee)br.push(`参加費 ${sessionCount(s)}名×${yen(s.fee)}`);
+    if(sessionEntry(s))br.push(`入会金 ${sessionNew(s)}名`);
+    if(sessionExtra(s))br.push((s.extraLabel||"特別収入")+" "+yen(sessionExtra(s)));
+    const it={ord:0,type:"s",id:s.id,amount:amt,title:esc(s.venue||"活動")+(s.slot?` <span class="s">${esc(s.slot)}</span>`:"")};
+    if(mode==="acct"){
+      if(s.remitted){it.date=remitDateOf(s);it.sub=`${fmtDate(s.date)}の活動の集金を送金${s.collector?"（"+s.collector+"）":""}`;it.flag=s.remittedDate?"":noDate;}
+      else{it.date=s.date;it.wait=true;it.sub=`${fmtDate(s.date)}の活動・送金待ち${s.collector?"（"+s.collector+"）":""}`;}
+    }else{
+      it.date=s.date;it.sub="活動記録・"+br.join("、");
+      it.flag=!s.remitted?`<span class="pill due">送金待ち${s.collector?"："+esc(s.collector):""}</span>`:"";
+    }
+    items.push(it);
+  });
+  state.expenses.forEach(e=>{
+    const inc=isIncome(e);
+    const it={date:e.date,ord:inc?1:2,type:"e",id:e.id,amount:inc?e.amount:-e.amount,
+      title:esc(e.category)+((e.venue||e.note)?` <span class="s">/ ${esc(e.venue||e.note)}</span>`:""),sub:inc?"収入":"支出",flag:""};
+    if(isPendingPay(e)){it.plan=true;it.sub="支払予定（引き落とし前）";}
+    else if(!inc&&e.advancedBy){
+      if(mode==="acct"){
+        if(e.reimbursed){it.date=reimDateOf(e);it.sub=`${fmtDate(e.date)}の立替を返金（${e.advancedBy}）`;it.flag=e.reimbursedDate?"":noDate;}
+        else{it.wait=true;it.sub=`立替・未精算（${e.advancedBy}）`;}
+      }else if(!e.reimbursed)it.flag=`<span class="pill due">立替：${esc(e.advancedBy)}</span>`;
+    }
+    items.push(it);
+  });
+  items.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ord-b.ord);
+  let bal=state.settings.carryover;
+  items.forEach(it=>{if(!it.plan&&!it.wait){bal+=it.amount;it.bal=bal;}});
+  return items;
+}
+let histMode="acct";
+function openHistory(month,kind){ // month: "2026-12" のように指定すると、その月だけ表示。kind: "in"=収入のみ / "out"=支出のみ
+  const dlg=makeDialog();dlg.classList.add("hist");
+  let mode=month?"book":histMode; // 月指定のときは今月の収入・支出（活動日・支出日で集計）と同じ基準で開く
+  const ymLabel=k=>{const[y,m]=k.split("-");return `${y}年${+m}月`;};
+  const row=i=>`<div class="row${(i.plan||i.wait)?" plan":""}" data-type="${i.type}" data-id="${i.id}">
+      <div class="mark ${i.amount<0?"out":"in"}">${i.plan?"⏳":i.wait?"…":i.type==="s"?"🏸":i.amount<0?"🧾":"¥"}</div>
+      <div class="main"><div class="t">${i.title}</div><div class="s">${fmtDate(i.date)} ・ ${esc(i.sub)}${i.flag||""}</div></div>
+      <div class="rt"><div class="amt ${i.amount<0?"neg":"pos"}">${i.amount<0?"−":"＋"}${yen(Math.abs(i.amount))}</div>
+        <div class="bal">${i.plan?"予定":i.wait?"未反映":`残高 <b>${yen(i.bal)}</b>`}</div></div>
+    </div>`;
+  const draw=()=>{
+    const acct=mode==="acct";
+    const all=ledger(mode);
+    const done=all.filter(i=>!i.plan&&!i.wait);
+    const shown=done.filter(i=>(!month||(i.date||"").slice(0,7)===month)&&(!kind||(kind==="in"?i.amount>0:i.amount<0)));
+    let html="",cur="";
+    if(month){const mi=shown.filter(i=>i.amount>0).reduce((a,i)=>a+i.amount,0),mo=shown.filter(i=>i.amount<0).reduce((a,i)=>a-i.amount,0);
+      html+=`<div class="hist-mtot">${kind!=="out"?`<div><span>収入</span><b class="tnum pos">＋${yen(mi)}</b></div>`:""}${kind!=="in"?`<div><span>支出</span><b class="tnum neg">−${yen(mo)}</b></div>`:""}</div>`;}
+    [...shown].reverse().forEach(i=>{
+      const k=(i.date||"").slice(0,7);
+      if(k!==cur){cur=k;html+=`<div class="hist-month"><span>${k?ymLabel(k):"日付なし"}</span><span>月末残高 <span class="tnum">${yen(i.bal)}</span></span></div>`;}
+      html+=row(i);
+    });
+    if(month){
+      const prev=done.filter(i=>(i.date||"")<month+"-01");
+      const pb=prev.length?prev[prev.length-1].bal:state.settings.carryover;
+      if(!shown.length)html+=`<div class="hist-month"><span>${ymLabel(month)}</span><span>月末残高 <span class="tnum">${yen(pb)}</span></span></div><div class="empty">この月の${kind==="in"?"収入":kind==="out"?"支出":"記録"}はありません</div>`;
+      if(!kind)html+=`<div class="row nolink"><div class="mark join">↪</div><div class="main"><div class="t">前月からの繰越</div></div>
+        <div class="rt"><div class="bal">残高 <b>${yen(pb)}</b></div></div></div>`;
+    }else html+=`<div class="hist-month"><span>開始</span><span></span></div>
+      <div class="row nolink"><div class="mark join">🏁</div><div class="main"><div class="t">繰越金（開始残高）</div><div class="s">設定タブで変更できます</div></div>
+        <div class="rt"><div class="amt">${yen(state.settings.carryover)}</div><div class="bal">残高 <b>${yen(state.settings.carryover)}</b></div></div></div>`;
+    dlg.innerHTML=`<div class="dlg-head"><h3>${month?ymLabel(month)+"の"+(kind==="in"?"収入":kind==="out"?"支出":"履歴"):"残高の履歴"}</h3></div>
+      <div class="dlg-body">
+        <div class="seg" id="h-mode" role="group" aria-label="表示の切替" style="margin:0 20px 10px;align-self:flex-start">
+          <button type="button" data-m="acct" aria-pressed="${acct}">口座残高</button>
+          <button type="button" data-m="book" aria-pressed="${!acct}">帳簿残高</button>
+        </div>
+        ${html}
+      </div>
+      <div class="dlg-foot"><button class="btn ghost" id="h-close">閉じる</button></div>`;
+    $("#h-close",dlg).onclick=()=>dlg.close();
+    $$("#h-mode button",dlg).forEach(b=>b.onclick=ev=>{ev.stopPropagation();mode=b.dataset.m;if(!month)histMode=mode;draw();});
+  };
+  draw();
+  dlg.showModal();
+  dlg.addEventListener("click",ev=>{
+    if(ev.target===dlg){dlg.close();return;} // 背景タップで閉じる
+    const r=ev.target.closest(".row[data-id]");if(!r)return;
+    dlg.close();
+    if(r.dataset.type==="s")openSession(r.dataset.id);else openExpense(r.dataset.id);
+  });
+}
+$("#balBtn").onclick=()=>openHistory();
 
 /* ---------- theme ---------- */
 (function theme(){
